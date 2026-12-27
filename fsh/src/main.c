@@ -11,7 +11,7 @@ int main(void) {
   while (true) {
     print_prompt();
 
-    size_t len;
+    ssize_t len;
     if ((len = read_line(&line, &size)) == -1)
       break; // EOF
 
