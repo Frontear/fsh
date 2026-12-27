@@ -13,7 +13,8 @@ dependencies = [
 ]
 
 sources = [
-  'lib/greet.c',
+  'lib/input.c',
+  'lib/shell.c',
 ]
 
 inc = include_directories('include')

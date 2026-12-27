@@ -1,23 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "fsh/greet.h"
+#include "fsh/input.h"
+#include "fsh/shell.h"
 
-int main(int argc, char *argv[]) {
+int main(void) {
   char *line = NULL;
-  size_t _n = 0;
+  size_t size = 0;
 
   while (true) {
-    printf("fsh> ");
+    print_prompt();
 
     size_t len;
-    if ((len = getline(&line, &_n, stdin)) == -1) {
-      break;
-    }
-
-    if (line[len - 1] == '\n') {
-      line[len - 1] = '\0';
-    }
+    if ((len = read_line(&line, &size)) == -1)
+      break; // EOF
 
     // Don't print if line empty
     if (line[0] != '\0') {
