@@ -1,6 +1,7 @@
 #ifndef FSH_INPUT
 #define FSH_INPUT
 
+#include <sys/types.h>
 #include <stddef.h>
 
 /**
