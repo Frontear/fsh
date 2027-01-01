@@ -15,10 +15,15 @@ int main(void) {
     if ((len = read_line(&line, &size)) == -1)
       break; // EOF
 
-    // Don't print if line empty
-    if (line[0] != '\0') {
-      printf("%s\n", line);
+    char **words;
+    if ((words = find_words(line, len)) == NULL)
+      continue;
+
+    for (size_t i = 0; words[i] != NULL; ++i) {
+      printf("[%lu] %s\n", i, words[i]);
     }
+
+    free(words);
   }
 
   free(line);

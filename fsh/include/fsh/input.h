@@ -20,4 +20,23 @@
  */
 ssize_t read_line(char **line, size_t *size);
 
+/**
+ * Finds the pointer offsets at which words are located in a string, and
+ * returns an allocated array to those offsets. This array must be freed by
+ * the caller. The array is delimited by `NULL`, which serves at the ending
+ * for any iteration, unless `size < 1`, in which case the array is NULL.
+ *
+ * The pointer offsets come from the provided `line`, and are not re-allocated
+ * nor copied. If the memory that is allocated at `line` is ever freed, this
+ * array is invalid.
+ *
+ * @param line pointer to string buffer. The string is modified and '\0' is
+ *             inserted at word boundaries.
+ * @param size length of the string.
+ *
+ * @return an array of pointers to the start of the words in the string buffer,
+ *         or NULL if `size < 1`.
+ */
+char** find_words(char *line, const ssize_t len);
+
 #endif
